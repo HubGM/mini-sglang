@@ -10,6 +10,15 @@ A **lightweight yet high-performance** inference framework for Large Language Mo
 
 Mini-SGLang is a compact implementation of [SGLang](https://github.com/sgl-project/sglang), designed to demystify the complexities of modern LLM serving systems. With a compact codebase of **~5,000 lines of Python**, it serves as both a capable inference engine and a transparent reference for researchers and developers.
 
+## Engine Lab Validation
+
+This experimental fork's latest results are in the [Prompt 6C GPU report](docs/ENGINE_6C_REPORT.md)
+and [reproduction protocol](docs/ENGINE_6C_PROTOCOL.md). The 15-run diagnostic/DEV
+matrix validates exact output lengths and exposes a short-request latency tradeoff;
+neither larger-chunk candidate was promoted. Output-text equivalence across
+configurations remains unresolved. Earlier Engine Lab measurements predate the
+overlap final-token fix and must not be mixed with the corrected series.
+
 ## ✨ Key Features
 
 - **High Performance**: Achieves state-of-the-art throughput and latency with advanced optimizations.

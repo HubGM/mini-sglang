@@ -1,0 +1,3759 @@
+{
+  "candidate_selection": {
+    "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+    "scores": [
+      {
+        "mean_ttft_p95_ratio": 0.8467532717086002,
+        "qualifies": false,
+        "variant": "chunk1024"
+      },
+      {
+        "mean_ttft_p95_ratio": 0.7681012219756183,
+        "qualifies": false,
+        "variant": "chunk2048"
+      }
+    ],
+    "selected": null,
+    "selection_rule": {
+      "maximum_short_ttft_p95_ratio": 1.1,
+      "maximum_tpot_p95_ratio": 1.1,
+      "minimum_completed_rps_ratio": 0.98,
+      "minimum_mean_ttft_p95_improvement": 0.05,
+      "starvation_count_must_not_increase": true
+    }
+  },
+  "cleanup": {
+    "dev": {
+      "container": "llm-servelab-engine-6br2",
+      "gpu": "9",
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 36.19,
+        "temperature_c": 36.0,
+        "utilization": 0.0
+      },
+      "initial_idle": {
+        "memory_mib": 4.0,
+        "power_w": 36.06,
+        "temperature_c": 35.0,
+        "utilization": 0.0
+      },
+      "no_compute_processes": true,
+      "other_docker_objects_modified": false,
+      "status": "exited"
+    },
+    "diagnostic": {
+      "container": "llm-servelab-engine-6br2",
+      "gpu": "9",
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 36.15,
+        "temperature_c": 35.0,
+        "utilization": 0.0
+      },
+      "initial_idle": {
+        "memory_mib": 4.0,
+        "power_w": 35.9,
+        "temperature_c": 32.0,
+        "utilization": 0.0
+      },
+      "no_compute_processes": true,
+      "other_docker_objects_modified": false,
+      "status": "exited"
+    }
+  },
+  "experiment": "Prompt6C",
+  "holdout_groups": [],
+  "holdout_status": "absent",
+  "invalid_runs": 0,
+  "methodology": {
+    "bootstrap": "Exact enumeration of 27 ordered size-3 resamples with replacement; percentile 95% CI of mean, linear quantiles.",
+    "caution": "n=3 independent runs gives low-precision estimates and bootstrap intervals; no significance claims.",
+    "expected_repeats": [
+      1,
+      2,
+      3
+    ],
+    "output_text_hash_comparison": "Diagnostic comparison of decoded output text hashes for VALID runs paired against v2 within phase/workload/repeat. Only aggregate counts are exported; no token IDs are compared. Semantic/bitwise correctness remains unresolved; no mismatch cause is inferred. Exact output length is the output-correctness gate, not proof of text or token equivalence. Hash mismatches and unavailable comparisons do not change run validity.",
+    "sample_sd": "Sample standard deviation, denominator n-1.",
+    "scope": "Existing summaries only; absent workload/variant groups are not invented and overall matrix completeness is not certified.",
+    "significance_claims": false,
+    "unit": "run, not request"
+  },
+  "output_text_hash_comparisons": [
+    {
+      "baseline": "v2",
+      "compared_requests": 30,
+      "matching_requests": 24,
+      "mismatching_requests": 6,
+      "no_token_ids_compared": true,
+      "phase": "diagnostic",
+      "reason": null,
+      "repeat": 1,
+      "status": "compared",
+      "trace_matched": true,
+      "variant": "upstream",
+      "workload": "long-prefill-interference"
+    },
+    {
+      "baseline": "v2",
+      "compared_requests": 30,
+      "matching_requests": 21,
+      "mismatching_requests": 9,
+      "no_token_ids_compared": true,
+      "phase": "diagnostic",
+      "reason": null,
+      "repeat": 1,
+      "status": "compared",
+      "trace_matched": true,
+      "variant": "v1",
+      "workload": "long-prefill-interference"
+    },
+    {
+      "baseline": "v2",
+      "compared_requests": 30,
+      "matching_requests": 17,
+      "mismatching_requests": 13,
+      "no_token_ids_compared": true,
+      "phase": "diagnostic",
+      "reason": null,
+      "repeat": 1,
+      "status": "compared",
+      "trace_matched": true,
+      "variant": "upstream",
+      "workload": "mixed"
+    },
+    {
+      "baseline": "v2",
+      "compared_requests": 30,
+      "matching_requests": 19,
+      "mismatching_requests": 11,
+      "no_token_ids_compared": true,
+      "phase": "diagnostic",
+      "reason": null,
+      "repeat": 1,
+      "status": "compared",
+      "trace_matched": true,
+      "variant": "v1",
+      "workload": "mixed"
+    },
+    {
+      "baseline": "v2",
+      "compared_requests": 30,
+      "matching_requests": 20,
+      "mismatching_requests": 10,
+      "no_token_ids_compared": true,
+      "phase": "dev",
+      "reason": null,
+      "repeat": 1,
+      "status": "compared",
+      "trace_matched": true,
+      "variant": "chunk1024",
+      "workload": "long-prefill-interference"
+    },
+    {
+      "baseline": "v2",
+      "compared_requests": 30,
+      "matching_requests": 18,
+      "mismatching_requests": 12,
+      "no_token_ids_compared": true,
+      "phase": "dev",
+      "reason": null,
+      "repeat": 1,
+      "status": "compared",
+      "trace_matched": true,
+      "variant": "chunk2048",
+      "workload": "long-prefill-interference"
+    },
+    {
+      "baseline": "v2",
+      "compared_requests": 30,
+      "matching_requests": 18,
+      "mismatching_requests": 12,
+      "no_token_ids_compared": true,
+      "phase": "dev",
+      "reason": null,
+      "repeat": 1,
+      "status": "compared",
+      "trace_matched": true,
+      "variant": "chunk1024",
+      "workload": "mixed"
+    },
+    {
+      "baseline": "v2",
+      "compared_requests": 30,
+      "matching_requests": 17,
+      "mismatching_requests": 13,
+      "no_token_ids_compared": true,
+      "phase": "dev",
+      "reason": null,
+      "repeat": 1,
+      "status": "compared",
+      "trace_matched": true,
+      "variant": "chunk2048",
+      "workload": "mixed"
+    },
+    {
+      "baseline": "v2",
+      "compared_requests": 40,
+      "matching_requests": 34,
+      "mismatching_requests": 6,
+      "no_token_ids_compared": true,
+      "phase": "dev",
+      "reason": null,
+      "repeat": 1,
+      "status": "compared",
+      "trace_matched": true,
+      "variant": "chunk1024",
+      "workload": "starvation-stress"
+    },
+    {
+      "baseline": "v2",
+      "compared_requests": 40,
+      "matching_requests": 35,
+      "mismatching_requests": 5,
+      "no_token_ids_compared": true,
+      "phase": "dev",
+      "reason": null,
+      "repeat": 1,
+      "status": "compared",
+      "trace_matched": true,
+      "variant": "chunk2048",
+      "workload": "starvation-stress"
+    }
+  ],
+  "paired_candidate_vs_v2": [],
+  "preflight_attempts": [
+    {
+      "archive_path": "failed-client-import",
+      "attempt_id": "failed-client-import",
+      "client_valid": false,
+      "client_valid_requests": 0,
+      "exclusion_reason": "preflight_smoke_attempt; excluded from run totals and all statistics",
+      "metadata_source": "operator_reported; archive contents not parsed",
+      "outcome": "client_import_failed",
+      "pooled": false,
+      "profile_retained": null,
+      "requests": 0
+    },
+    {
+      "archive_path": "smoke-profile-permissions",
+      "attempt_id": "smoke-profile-permissions",
+      "client_valid": true,
+      "client_valid_requests": 30,
+      "exclusion_reason": "preflight_smoke_attempt; excluded from run totals and all statistics",
+      "metadata_source": "operator_reported; archive contents not parsed",
+      "outcome": "host_profile_read_permission_failed",
+      "pooled": false,
+      "profile_retained": true,
+      "requests": 30
+    }
+  ],
+  "profiles": [
+    {
+      "coverage": {
+        "bounded_capture": true,
+        "metrics_reset_seen": true,
+        "step_record_limit": 10000,
+        "step_records_dropped": 0,
+        "trace_schedule_steps": 101,
+        "trace_status": "exported",
+        "trace_step_limit": 256,
+        "trace_step_limit_source": "profile_metadata",
+        "trace_steps": 99,
+        "trace_stop_reason": "idle",
+        "whole_measurement_utilization": false
+      },
+      "run_id": "diagnostic-long-prefill-interference-upstream-r1",
+      "schema_version": 1,
+      "steps": {
+        "count": 99,
+        "count_by_phase": {
+          "decode": 74,
+          "prefill": 25,
+          "unknown": 0
+        },
+        "cpu_schedule_ms": {
+          "count": 99,
+          "p50": 1.20519,
+          "p95": 1.8909223,
+          "p99": 2.038974439999987,
+          "sum": 129.905268
+        },
+        "gpu_forward_ms": {
+          "count": 99,
+          "p50": 26.474367141723633,
+          "p95": 292.883544921875,
+          "p99": 294.56103088378904,
+          "sum": 4309.983186721802
+        },
+        "host_dispatch_to_observe_ms": {
+          "count": 99,
+          "p50": 51.22708699999998,
+          "p95": 321.0019448,
+          "p99": 322.2403707599998,
+          "sum": 8380.20964
+        },
+        "invalid_record_count": 0,
+        "result_sync_wait_ms": {
+          "count": 99,
+          "p50": 21.61356,
+          "p95": 272.145428,
+          "p99": 275.34227070000003,
+          "sum": 3527.145779
+        }
+      },
+      "trace": {
+        "busy_fraction": 0.9926996152844255,
+        "inter_kernel_gaps_us": {
+          "count": 21623,
+          "p50": 0.736328125,
+          "p95": 4.448144531249998,
+          "p99": 7.11392578124989,
+          "sum": 31487.5849609375
+        },
+        "invalid_kernel_event_count": 0,
+        "kernel_count": 46981,
+        "kernel_duration_sum_us": 4286331.15,
+        "kernel_events_missing_device": 0,
+        "kernel_union_time_us": 4281652.912109375,
+        "kernel_window_us": 4313140.4970703125,
+        "top_kernel_names": [
+          {
+            "count": 900,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params)",
+            "sum_duration_us": 1036716.961
+          },
+          {
+            "count": 432,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8::Params)",
+            "sum_duration_us": 570070.557
+          },
+          {
+            "count": 3528,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+            "sum_duration_us": 556302.157
+          },
+          {
+            "count": 1188,
+            "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+            "sum_duration_us": 356564.639
+          },
+          {
+            "count": 2952,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8::Params)",
+            "sum_duration_us": 324299.768
+          },
+          {
+            "count": 900,
+            "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn",
+            "sum_duration_us": 264342.866
+          },
+          {
+            "count": 648,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_tn_align8::Params)",
+            "sum_duration_us": 201247.788
+          },
+          {
+            "count": 1049,
+            "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_32x6_tn",
+            "sum_duration_us": 192468.812
+          },
+          {
+            "count": 1476,
+            "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn",
+            "sum_duration_us": 115318.482
+          },
+          {
+            "count": 213,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+            "sum_duration_us": 110909.459
+          }
+        ]
+      },
+      "variant": "upstream",
+      "warnings": [
+        "Kernel busy_fraction covers only the first-to-last-kernel window of the bounded trace capture, not whole-measurement GPU utilization. It is not SM occupancy; copies and CPU activity are excluded. Step event durations may cover more steps."
+      ],
+      "workload": "long-prefill-interference"
+    },
+    {
+      "coverage": {
+        "bounded_capture": true,
+        "metrics_reset_seen": true,
+        "step_record_limit": 10000,
+        "step_records_dropped": 0,
+        "trace_schedule_steps": 111,
+        "trace_status": "exported",
+        "trace_step_limit": 256,
+        "trace_step_limit_source": "profile_metadata",
+        "trace_steps": 109,
+        "trace_stop_reason": "idle",
+        "whole_measurement_utilization": false
+      },
+      "run_id": "diagnostic-long-prefill-interference-v1-r1",
+      "schema_version": 1,
+      "steps": {
+        "count": 109,
+        "count_by_phase": {
+          "decode": 88,
+          "prefill": 21,
+          "unknown": 0
+        },
+        "cpu_schedule_ms": {
+          "count": 109,
+          "p50": 1.366986,
+          "p95": 2.0895754,
+          "p99": 2.1413219600000004,
+          "sum": 150.859262
+        },
+        "gpu_forward_ms": {
+          "count": 109,
+          "p50": 25.70639991760254,
+          "p95": 139.66264648437476,
+          "p99": 159.6443640136719,
+          "sum": 4481.785575866699
+        },
+        "host_dispatch_to_observe_ms": {
+          "count": 109,
+          "p50": 51.39142199999969,
+          "p95": 183.39931380000007,
+          "p99": 194.12866091999996,
+          "sum": 8702.999094000003
+        },
+        "invalid_record_count": 0,
+        "result_sync_wait_ms": {
+          "count": 109,
+          "p50": 21.521207,
+          "p95": 136.00870499999976,
+          "p99": 155.45697131999998,
+          "sum": 3758.159086
+        }
+      },
+      "trace": {
+        "busy_fraction": 0.9945726355530118,
+        "inter_kernel_gaps_us": {
+          "count": 22654,
+          "p50": 0.0966796875,
+          "p95": 3.904296875,
+          "p99": 7.422929687500073,
+          "sum": 24343.146484375
+        },
+        "invalid_kernel_event_count": 0,
+        "kernel_count": 52013,
+        "kernel_duration_sum_us": 4466418.409,
+        "kernel_events_missing_device": 0,
+        "kernel_union_time_us": 4460917.9267578125,
+        "kernel_window_us": 4485261.0732421875,
+        "top_kernel_names": [
+          {
+            "count": 1620,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params)",
+            "sum_duration_us": 1194203.113
+          },
+          {
+            "count": 6048,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+            "sum_duration_us": 954516.307
+          },
+          {
+            "count": 540,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8::Params)",
+            "sum_duration_us": 437707.686
+          },
+          {
+            "count": 2520,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8::Params)",
+            "sum_duration_us": 277341.647
+          },
+          {
+            "count": 792,
+            "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+            "sum_duration_us": 256495.291
+          },
+          {
+            "count": 279,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+            "sum_duration_us": 174423.195
+          },
+          {
+            "count": 468,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_tn_align8::Params)",
+            "sum_duration_us": 145709.804
+          },
+          {
+            "count": 360,
+            "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+            "sum_duration_us": 140193.33
+          },
+          {
+            "count": 720,
+            "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 2u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false> >, PagedParams>(PagedParams)",
+            "sum_duration_us": 132216.779
+          },
+          {
+            "count": 3168,
+            "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16u, 1u, 1u, 8u, 8u, 1u, 4u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false> >, PagedParams>(PagedParams)",
+            "sum_duration_us": 114293.018
+          }
+        ]
+      },
+      "variant": "v1",
+      "warnings": [
+        "Kernel busy_fraction covers only the first-to-last-kernel window of the bounded trace capture, not whole-measurement GPU utilization. It is not SM occupancy; copies and CPU activity are excluded. Step event durations may cover more steps."
+      ],
+      "workload": "long-prefill-interference"
+    },
+    {
+      "coverage": {
+        "bounded_capture": true,
+        "metrics_reset_seen": true,
+        "step_record_limit": 10000,
+        "step_records_dropped": 0,
+        "trace_schedule_steps": 112,
+        "trace_status": "exported",
+        "trace_step_limit": 256,
+        "trace_step_limit_source": "profile_metadata",
+        "trace_steps": 110,
+        "trace_stop_reason": "idle",
+        "whole_measurement_utilization": false
+      },
+      "run_id": "diagnostic-long-prefill-interference-v2-r1",
+      "schema_version": 1,
+      "steps": {
+        "count": 110,
+        "count_by_phase": {
+          "decode": 76,
+          "prefill": 34,
+          "unknown": 0
+        },
+        "cpu_schedule_ms": {
+          "count": 110,
+          "p50": 1.3084155000000002,
+          "p95": 2.0283463,
+          "p99": 2.1105555700000003,
+          "sum": 154.985217
+        },
+        "gpu_forward_ms": {
+          "count": 110,
+          "p50": 27.044127464294434,
+          "p95": 92.93411407470703,
+          "p99": 93.58393997192383,
+          "sum": 4354.801385879517
+        },
+        "host_dispatch_to_observe_ms": {
+          "count": 110,
+          "p50": 51.75908500000014,
+          "p95": 169.87812234999998,
+          "p99": 174.8931812100001,
+          "sum": 8450.806687
+        },
+        "invalid_record_count": 0,
+        "result_sync_wait_ms": {
+          "count": 110,
+          "p50": 21.585253,
+          "p95": 84.12162969999997,
+          "p99": 90.16017083999999,
+          "sum": 3402.824844
+        }
+      },
+      "trace": {
+        "busy_fraction": 0.9921587038273344,
+        "inter_kernel_gaps_us": {
+          "count": 26689,
+          "p50": 0.767578125,
+          "p95": 4.3525390625,
+          "p99": 5.700156249999967,
+          "sum": 34178.7509765625
+        },
+        "invalid_kernel_event_count": 0,
+        "kernel_count": 52255,
+        "kernel_duration_sum_us": 4329528.826,
+        "kernel_events_missing_device": 0,
+        "kernel_union_time_us": 4324635.177734375,
+        "kernel_window_us": 4358813.9287109375,
+        "top_kernel_names": [
+          {
+            "count": 1152,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params)",
+            "sum_duration_us": 703692.922
+          },
+          {
+            "count": 3636,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+            "sum_duration_us": 575745.664
+          },
+          {
+            "count": 792,
+            "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn",
+            "sum_duration_us": 459620.493
+          },
+          {
+            "count": 972,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8::Params)",
+            "sum_duration_us": 350628.372
+          },
+          {
+            "count": 2952,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8::Params)",
+            "sum_duration_us": 324965.043
+          },
+          {
+            "count": 1008,
+            "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+            "sum_duration_us": 307362.124
+          },
+          {
+            "count": 720,
+            "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+            "sum_duration_us": 284460.066
+          },
+          {
+            "count": 684,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_tn_align8::Params)",
+            "sum_duration_us": 212524.744
+          },
+          {
+            "count": 296,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+            "sum_duration_us": 151237.433
+          },
+          {
+            "count": 1188,
+            "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 2u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false> >, PagedParams>(PagedParams)",
+            "sum_duration_us": 127169.3
+          }
+        ]
+      },
+      "variant": "v2",
+      "warnings": [
+        "Kernel busy_fraction covers only the first-to-last-kernel window of the bounded trace capture, not whole-measurement GPU utilization. It is not SM occupancy; copies and CPU activity are excluded. Step event durations may cover more steps."
+      ],
+      "workload": "long-prefill-interference"
+    },
+    {
+      "coverage": {
+        "bounded_capture": true,
+        "metrics_reset_seen": true,
+        "step_record_limit": 10000,
+        "step_records_dropped": 0,
+        "trace_schedule_steps": 96,
+        "trace_status": "exported",
+        "trace_step_limit": 256,
+        "trace_step_limit_source": "profile_metadata",
+        "trace_steps": 94,
+        "trace_stop_reason": "idle",
+        "whole_measurement_utilization": false
+      },
+      "run_id": "diagnostic-mixed-upstream-r1",
+      "schema_version": 1,
+      "steps": {
+        "count": 94,
+        "count_by_phase": {
+          "decode": 69,
+          "prefill": 25,
+          "unknown": 0
+        },
+        "cpu_schedule_ms": {
+          "count": 94,
+          "p50": 1.2167335,
+          "p95": 1.8407240999999999,
+          "p99": 2.3802330099999613,
+          "sum": 122.379075
+        },
+        "gpu_forward_ms": {
+          "count": 94,
+          "p50": 28.34233570098877,
+          "p95": 213.12420120239256,
+          "p99": 225.41021987914996,
+          "sum": 5076.219579696655
+        },
+        "host_dispatch_to_observe_ms": {
+          "count": 94,
+          "p50": 55.61864400000013,
+          "p95": 266.4113542999996,
+          "p99": 310.20217321,
+          "sum": 9926.651858999998
+        },
+        "invalid_record_count": 0,
+        "result_sync_wait_ms": {
+          "count": 94,
+          "p50": 23.724272,
+          "p95": 208.54225975000003,
+          "p99": 220.55982272999952,
+          "sum": 4325.956903
+        }
+      },
+      "trace": {
+        "busy_fraction": 0.9949294200556589,
+        "inter_kernel_gaps_us": {
+          "count": 20228,
+          "p50": 0.7685546875,
+          "p95": 4.16015625,
+          "p99": 6.712001953124986,
+          "sum": 25756.9560546875
+        },
+        "invalid_kernel_event_count": 0,
+        "kernel_count": 44568,
+        "kernel_duration_sum_us": 5058486.661,
+        "kernel_events_missing_device": 0,
+        "kernel_union_time_us": 5053929.4580078125,
+        "kernel_window_us": 5079686.4140625,
+        "top_kernel_names": [
+          {
+            "count": 1872,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params)",
+            "sum_duration_us": 2101528.038
+          },
+          {
+            "count": 3816,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+            "sum_duration_us": 599510.722
+          },
+          {
+            "count": 1044,
+            "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+            "sum_duration_us": 326060.231
+          },
+          {
+            "count": 576,
+            "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn",
+            "sum_duration_us": 281942.488
+          },
+          {
+            "count": 2448,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8::Params)",
+            "sum_duration_us": 269694.408
+          },
+          {
+            "count": 648,
+            "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+            "sum_duration_us": 250823.103
+          },
+          {
+            "count": 2484,
+            "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16u, 1u, 1u, 8u, 8u, 1u, 4u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false> >, PagedParams>(PagedParams)",
+            "sum_duration_us": 184143.841
+          },
+          {
+            "count": 900,
+            "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 2u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false> >, PagedParams>(PagedParams)",
+            "sum_duration_us": 128456.873
+          },
+          {
+            "count": 215,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+            "sum_duration_us": 114486.983
+          },
+          {
+            "count": 324,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_tn_align8::Params)",
+            "sum_duration_us": 101026.413
+          }
+        ]
+      },
+      "variant": "upstream",
+      "warnings": [
+        "Kernel busy_fraction covers only the first-to-last-kernel window of the bounded trace capture, not whole-measurement GPU utilization. It is not SM occupancy; copies and CPU activity are excluded. Step event durations may cover more steps."
+      ],
+      "workload": "mixed"
+    },
+    {
+      "coverage": {
+        "bounded_capture": true,
+        "metrics_reset_seen": true,
+        "step_record_limit": 10000,
+        "step_records_dropped": 0,
+        "trace_schedule_steps": 109,
+        "trace_status": "exported",
+        "trace_step_limit": 256,
+        "trace_step_limit_source": "profile_metadata",
+        "trace_steps": 107,
+        "trace_stop_reason": "idle",
+        "whole_measurement_utilization": false
+      },
+      "run_id": "diagnostic-mixed-v1-r1",
+      "schema_version": 1,
+      "steps": {
+        "count": 107,
+        "count_by_phase": {
+          "decode": 82,
+          "prefill": 25,
+          "unknown": 0
+        },
+        "cpu_schedule_ms": {
+          "count": 107,
+          "p50": 1.272136,
+          "p95": 1.7511447,
+          "p99": 1.77963218,
+          "sum": 142.768599
+        },
+        "gpu_forward_ms": {
+          "count": 107,
+          "p50": 26.948863983154297,
+          "p95": 154.60664978027344,
+          "p99": 159.41073638916015,
+          "sum": 5363.144250869751
+        },
+        "host_dispatch_to_observe_ms": {
+          "count": 107,
+          "p50": 53.90716100000009,
+          "p95": 184.17424159999985,
+          "p99": 238.9359823399999,
+          "sum": 10480.959371
+        },
+        "invalid_record_count": 0,
+        "result_sync_wait_ms": {
+          "count": 107,
+          "p50": 23.036719,
+          "p95": 151.2406891,
+          "p99": 154.66789907999998,
+          "sum": 4590.701094
+        }
+      },
+      "trace": {
+        "busy_fraction": 0.9955724899778675,
+        "inter_kernel_gaps_us": {
+          "count": 21263,
+          "p50": 0.736328125,
+          "p95": 3.4560546875,
+          "p99": 7.48828125,
+          "sum": 23762.8740234375
+        },
+        "invalid_kernel_event_count": 0,
+        "kernel_count": 50925,
+        "kernel_duration_sum_us": 5349052.304,
+        "kernel_events_missing_device": 0,
+        "kernel_union_time_us": 5343333.734375,
+        "kernel_window_us": 5367096.6083984375,
+        "top_kernel_names": [
+          {
+            "count": 1836,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params)",
+            "sum_duration_us": 1743180.119
+          },
+          {
+            "count": 6696,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+            "sum_duration_us": 1055894.676
+          },
+          {
+            "count": 792,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8::Params)",
+            "sum_duration_us": 644198.846
+          },
+          {
+            "count": 972,
+            "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+            "sum_duration_us": 315905.215
+          },
+          {
+            "count": 432,
+            "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn",
+            "sum_duration_us": 221421.074
+          },
+          {
+            "count": 1944,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8::Params)",
+            "sum_duration_us": 213806.361
+          },
+          {
+            "count": 2952,
+            "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16u, 1u, 1u, 8u, 8u, 1u, 4u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false> >, PagedParams>(PagedParams)",
+            "sum_duration_us": 186885.622
+          },
+          {
+            "count": 181,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+            "sum_duration_us": 160848.269
+          },
+          {
+            "count": 864,
+            "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 2u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false> >, PagedParams>(PagedParams)",
+            "sum_duration_us": 135225.176
+          },
+          {
+            "count": 288,
+            "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+            "sum_duration_us": 112171.385
+          }
+        ]
+      },
+      "variant": "v1",
+      "warnings": [
+        "Kernel busy_fraction covers only the first-to-last-kernel window of the bounded trace capture, not whole-measurement GPU utilization. It is not SM occupancy; copies and CPU activity are excluded. Step event durations may cover more steps."
+      ],
+      "workload": "mixed"
+    },
+    {
+      "coverage": {
+        "bounded_capture": true,
+        "metrics_reset_seen": true,
+        "step_record_limit": 10000,
+        "step_records_dropped": 0,
+        "trace_schedule_steps": 109,
+        "trace_status": "exported",
+        "trace_step_limit": 256,
+        "trace_step_limit_source": "profile_metadata",
+        "trace_steps": 107,
+        "trace_stop_reason": "idle",
+        "whole_measurement_utilization": false
+      },
+      "run_id": "diagnostic-mixed-v2-r1",
+      "schema_version": 1,
+      "steps": {
+        "count": 107,
+        "count_by_phase": {
+          "decode": 67,
+          "prefill": 40,
+          "unknown": 0
+        },
+        "cpu_schedule_ms": {
+          "count": 107,
+          "p50": 1.27463,
+          "p95": 2.0675448,
+          "p99": 2.14871228,
+          "sum": 145.519554
+        },
+        "gpu_forward_ms": {
+          "count": 107,
+          "p50": 28.734176635742188,
+          "p95": 146.54419708251953,
+          "p99": 156.64138702392577,
+          "sum": 5243.459455490112
+        },
+        "host_dispatch_to_observe_ms": {
+          "count": 107,
+          "p50": 57.505051000000094,
+          "p95": 211.85470339999964,
+          "p99": 242.91388223999996,
+          "sum": 10237.698450000002
+        },
+        "invalid_record_count": 0,
+        "result_sync_wait_ms": {
+          "count": 107,
+          "p50": 23.742129,
+          "p95": 127.69688889999999,
+          "p99": 144.52339922,
+          "sum": 4240.05129
+        }
+      },
+      "trace": {
+        "busy_fraction": 0.9932369229404882,
+        "inter_kernel_gaps_us": {
+          "count": 27276,
+          "p50": 0.7998046875,
+          "p95": 4.0966796875,
+          "p99": 5.864501953125,
+          "sum": 35488.40234375
+        },
+        "invalid_kernel_event_count": 0,
+        "kernel_count": 50747,
+        "kernel_duration_sum_us": 5216696.164,
+        "kernel_events_missing_device": 0,
+        "kernel_union_time_us": 5211886.724609375,
+        "kernel_window_us": 5247375.126953125,
+        "top_kernel_names": [
+          {
+            "count": 1620,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params)",
+            "sum_duration_us": 1300567.267
+          },
+          {
+            "count": 4356,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+            "sum_duration_us": 691384.777
+          },
+          {
+            "count": 1224,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8::Params)",
+            "sum_duration_us": 596007.433
+          },
+          {
+            "count": 792,
+            "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_tn",
+            "sum_duration_us": 502555.502
+          },
+          {
+            "count": 864,
+            "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+            "sum_duration_us": 336543.757
+          },
+          {
+            "count": 2304,
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8::Params)",
+            "sum_duration_us": 253890.542
+          },
+          {
+            "count": 720,
+            "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+            "sum_duration_us": 233565.474
+          },
+          {
+            "count": 2412,
+            "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)0, 16u, 1u, 1u, 8u, 8u, 1u, 4u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false> >, PagedParams>(PagedParams)",
+            "sum_duration_us": 183010.92
+          },
+          {
+            "count": 1296,
+            "name": "void flashinfer::BatchPrefillWithPagedKVCacheKernel<flashinfer::KernelTraits<(flashinfer::MaskMode)1, 128u, 2u, 2u, 8u, 8u, 4u, 1u, (flashinfer::PosEncodingMode)0, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, int, flashinfer::DefaultAttention<false, false, false, false> >, PagedParams>(PagedParams)",
+            "sum_duration_us": 145237.952
+          },
+          {
+            "count": 198,
+            "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+            "sum_duration_us": 137446.048
+          }
+        ]
+      },
+      "variant": "v2",
+      "warnings": [
+        "Kernel busy_fraction covers only the first-to-last-kernel window of the bounded trace capture, not whole-measurement GPU utilization. It is not SM occupancy; copies and CPU activity are excluded. Step event durations may cover more steps."
+      ],
+      "workload": "mixed"
+    }
+  ],
+  "runs": [
+    {
+      "chunk_cap": 512,
+      "client_queue_delay_ms": {
+        "max": 2.0664483308792114,
+        "p50": 0.6351303309202194,
+        "p95": 1.822993345558643,
+        "p99": 2.0200134068727493
+      },
+      "completed_rps": 6.925275977332056,
+      "counts": {
+        "actual_output_tokens": 1248,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1248,
+        "expected_requests": 30,
+        "output_tokens": 1248,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 3669.0482944250107,
+        "p50": 2356.9248290732503,
+        "p95": 3645.4049070365727,
+        "p99": 3667.7255354076624
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 37183.0,
+        "memory_mean_mib": 37173.0,
+        "samples": 20,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 93.6
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 95.58,
+        "temperature_c": 44.0,
+        "utilization": 0.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 39.02,
+        "temperature_c": 41.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 4.331957325339317,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 99.12661835551262,
+            "p95": 114.26047974576552,
+            "p99": 114.41856551915407
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 356.9221906363964,
+            "p95": 368.92955377697945,
+            "p99": 370.91967687010765
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 51.90768546642775,
+            "p95": 75.59231057010113,
+            "p99": 76.89408177391012
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 192.01510399580002,
+            "p95": 339.52845707535744,
+            "p99": 348.358404263854
+          }
+        }
+      },
+      "phase": "diagnostic",
+      "profiled": true,
+      "repeat": 1,
+      "run_id": "diagnostic-long-prefill-interference-upstream-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 12.899000000000001,
+          "p95": 579.4083499999982,
+          "p99": 667.6136199999999
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 4.245983,
+            "p50": 0.5871625,
+            "p95": 0.9687481,
+            "p99": 3.2967570300000024
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 5.726017,
+            "p50": 1.2272895,
+            "p95": 1.72911875,
+            "p99": 4.568222160000003
+          },
+          "first_token_to_finish_ms": {
+            "max": 3605.768484,
+            "p50": 2044.602675,
+            "p95": 3444.801781949999,
+            "p99": 3600.3164219400005
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.123112,
+            "p50": 0.0395,
+            "p95": 0.08221955,
+            "p99": 0.11137077000000004
+          },
+          "prefill_start_to_end_ms": {
+            "max": 323.034957,
+            "p50": 73.9209295,
+            "p95": 321.98722835,
+            "p99": 322.79252338000003
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 0,
+          "dynamic_decode_reserve_ratio": {
+            "max": null,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "max_consecutive_decode_only_steps": 0,
+          "reason_codes": {
+            "idle_no_runnable_batch": 3,
+            "prefill_first": 102,
+            "prefill_unavailable": 77,
+            "selected_decode": 74,
+            "selected_prefill": 25
+          },
+          "steps_with_waiting_prefill": 25,
+          "steps_without_prefill_while_waiting": 0
+        },
+        "step_record_count": 102,
+        "token_budget_utilization": 0.03935842803030303,
+        "waiting_time_ms": {
+          "max": 4.245983,
+          "p50": 0.5871625,
+          "p95": 0.9687481,
+          "p99": 3.2967570300000024
+        }
+      },
+      "seed": 20261211000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/diagnostic/diagnostic-long-prefill-interference-upstream-r1.summary.json",
+      "tpot_ms": {
+        "max": 114.45808696250121,
+        "p50": 55.91846328783542,
+        "p95": 113.03432836507757,
+        "p99": 114.22886259108782
+      },
+      "trace_fingerprint": "2140623526b9573a79ce100e7b0323a2fab0dfb3536760fbcb2e4ad7bd9c4e95",
+      "ttft_ms": {
+        "max": 371.4172076433897,
+        "p50": 258.67326091974974,
+        "p95": 359.97727047652006,
+        "p99": 368.5315291583538
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "upstream",
+      "workload": "long-prefill-interference"
+    },
+    {
+      "chunk_cap": 512,
+      "client_queue_delay_ms": {
+        "max": 2.079235389828682,
+        "p50": 0.7162615656852722,
+        "p95": 1.8857809714972964,
+        "p99": 2.076592892408371
+      },
+      "completed_rps": 6.660755021073861,
+      "counts": {
+        "actual_output_tokens": 1248,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1248,
+        "expected_requests": 30,
+        "output_tokens": 1248,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 3476.93750821054,
+        "p50": 2497.145318426192,
+        "p95": 3457.7566120773554,
+        "p99": 3472.790041528642
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 36969.0,
+        "memory_mean_mib": 36968.8,
+        "samples": 20,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 93.4
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 95.54,
+        "temperature_c": 44.0,
+        "utilization": 0.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 42.12,
+        "temperature_c": 41.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 4.5039939023554325,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 73.59616868197918,
+            "p95": 97.14671509961288,
+            "p99": 98.68958868086338
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 902.4916710332036,
+            "p95": 1021.2269639596343,
+            "p99": 1037.0403615757823
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 53.41887089641804,
+            "p95": 70.82863922845175,
+            "p99": 72.10477242959624
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 231.86641838401556,
+            "p95": 334.67776617035264,
+            "p99": 361.2884587235749
+          }
+        }
+      },
+      "phase": "diagnostic",
+      "profiled": true,
+      "repeat": 1,
+      "run_id": "diagnostic-long-prefill-interference-v1-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 111.703,
+          "p95": 754.4253999999997,
+          "p99": 931.94392
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 160.270325,
+            "p50": 1.0433545,
+            "p95": 131.99959629999984,
+            "p99": 159.33319464000002
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 161.001541,
+            "p50": 1.7756545,
+            "p95": 132.73716379999985,
+            "p99": 160.08002424
+          },
+          "first_token_to_finish_ms": {
+            "max": 3392.694946,
+            "p50": 2168.1188785,
+            "p95": 3309.86719385,
+            "p99": 3371.31477807
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.091861,
+            "p50": 0.038135,
+            "p95": 0.06834389999999999,
+            "p99": 0.08544272000000001
+          },
+          "prefill_start_to_end_ms": {
+            "max": 901.047106,
+            "p50": 139.43857150000002,
+            "p95": 860.7353628999999,
+            "p99": 889.49210965
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 40,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.5,
+            "p50": 0.5,
+            "p95": 0.5,
+            "p99": 0.5
+          },
+          "max_consecutive_decode_only_steps": 0,
+          "reason_codes": {
+            "decode_reserved": 20,
+            "decode_selected": 68,
+            "idle_no_runnable_batch": 3,
+            "prefill_selected": 21,
+            "step_level_interleaving": 112,
+            "token_budget_enforced": 112
+          },
+          "steps_with_waiting_prefill": 61,
+          "steps_without_prefill_while_waiting": 40
+        },
+        "step_record_count": 112,
+        "token_budget_utilization": 0.07149512614678899,
+        "waiting_time_ms": {
+          "max": 160.270325,
+          "p50": 1.0433545,
+          "p95": 131.99959629999984,
+          "p99": 159.33319464000002
+        }
+      },
+      "seed": 20261211000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/diagnostic/diagnostic-long-prefill-interference-v1-r1.summary.json",
+      "tpot_ms": {
+        "max": 99.075307076176,
+        "p50": 54.658145009678734,
+        "p95": 87.19108712549009,
+        "p99": 96.83814038336277
+      },
+      "trace_fingerprint": "2140623526b9573a79ce100e7b0323a2fab0dfb3536760fbcb2e4ad7bd9c4e95",
+      "ttft_ms": {
+        "max": 1040.9937109798193,
+        "p50": 257.74209294468164,
+        "p95": 936.3434168510137,
+        "p99": 1018.0642844364048
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "v1",
+      "workload": "long-prefill-interference"
+    },
+    {
+      "chunk_cap": 512,
+      "client_queue_delay_ms": {
+        "max": 3.0816681683063507,
+        "p50": 0.7361331954598427,
+        "p95": 1.4605551026761525,
+        "p99": 2.639970835298301
+      },
+      "completed_rps": 6.852049532253298,
+      "counts": {
+        "actual_output_tokens": 1248,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1248,
+        "expected_requests": 30,
+        "output_tokens": 1248,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 3695.7293041050434,
+        "p50": 2366.687649860978,
+        "p95": 3645.910038985312,
+        "p99": 3686.7268528603017
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 36969.0,
+        "memory_mean_mib": 36968.8,
+        "samples": 20,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 90.0
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 95.97,
+        "temperature_c": 45.0,
+        "utilization": 0.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 42.04,
+        "temperature_c": 42.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 4.378252062946558,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 92.52201120058695,
+            "p95": 119.35944554085533,
+            "p99": 119.74209884181619
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 498.9256141707301,
+            "p95": 528.1639434397221,
+            "p99": 528.7583328783512
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 52.97818591699321,
+            "p95": 75.98884593536879,
+            "p99": 76.81986995120631
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 180.278186686337,
+            "p95": 228.18840546533465,
+            "p99": 279.39536383375525
+          }
+        }
+      },
+      "phase": "diagnostic",
+      "profiled": true,
+      "repeat": 1,
+      "run_id": "diagnostic-long-prefill-interference-v2-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 118.105,
+          "p95": 548.1649999999998,
+          "p99": 800.3049199999998
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 84.745074,
+            "p50": 0.8530145,
+            "p95": 83.65583230000001,
+            "p99": 84.56280842000001
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 85.459106,
+            "p50": 1.5390234999999999,
+            "p95": 84.3865841,
+            "p99": 85.27351151
+          },
+          "first_token_to_finish_ms": {
+            "max": 3601.809417,
+            "p50": 2178.2976955,
+            "p95": 3512.38804645,
+            "p99": 3597.0517031
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.092953,
+            "p50": 0.03796,
+            "p95": 0.07139494999999986,
+            "p99": 0.09271578
+          },
+          "prefill_start_to_end_ms": {
+            "max": 470.213855,
+            "p50": 119.66689600000001,
+            "p95": 464.3177121499999,
+            "p99": 470.21128589
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 15,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.6,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 45,
+            "decode_selected": 31,
+            "idle_no_runnable_batch": 3,
+            "max_decode_only_prefill_guarantee": 15,
+            "prefill_selected": 34,
+            "prefill_urgent": 30,
+            "step_level_interleaving": 113,
+            "token_budget_enforced": 113
+          },
+          "steps_with_waiting_prefill": 49,
+          "steps_without_prefill_while_waiting": 15
+        },
+        "step_record_count": 113,
+        "token_budget_utilization": 0.07084517045454546,
+        "waiting_time_ms": {
+          "max": 84.745074,
+          "p50": 0.8530145,
+          "p95": 83.65583230000001,
+          "p99": 84.56280842000001
+        }
+      },
+      "seed": 20261211000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/diagnostic/diagnostic-long-prefill-interference-v2-r1.summary.json",
+      "tpot_ms": {
+        "max": 119.8377621670564,
+        "p50": 55.218144141613166,
+        "p95": 113.00906293715036,
+        "p99": 119.28291488066316
+      },
+      "trace_fingerprint": "2140623526b9573a79ce100e7b0323a2fab0dfb3536760fbcb2e4ad7bd9c4e95",
+      "ttft_ms": {
+        "max": 528.9069302380085,
+        "p50": 181.00956827402115,
+        "p95": 517.5407970324159,
+        "p99": 528.0450655519962
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "v2",
+      "workload": "long-prefill-interference"
+    },
+    {
+      "chunk_cap": 512,
+      "client_queue_delay_ms": {
+        "max": 2.0996276289224625,
+        "p50": 0.9486638009548187,
+        "p95": 2.0424554124474525,
+        "p99": 2.0884726382791996
+      },
+      "completed_rps": 5.866714468586076,
+      "counts": {
+        "actual_output_tokens": 1040,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1040,
+        "expected_requests": 30,
+        "output_tokens": 1040,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 4351.999565958977,
+        "p50": 2586.6264682263136,
+        "p95": 4184.817756153643,
+        "p99": 4315.998588390648
+      },
+      "goodput_rps": 0.1955571489528692,
+      "gpu": {
+        "memory_max_mib": 37183.0,
+        "memory_mean_mib": 37156.739130434784,
+        "samples": 23,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 93.82608695652173
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 93.96,
+        "temperature_c": 39.0,
+        "utilization": 0.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 35.82,
+        "temperature_c": 32.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 5.113594697788358,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 81.08496089135447,
+            "p95": 122.36101712671018,
+            "p99": 124.77766694320786
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 323.77713173627853,
+            "p95": 430.21386479958886,
+            "p99": 448.1267355196178
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 84.1498040067761,
+            "p95": 108.3374486507281,
+            "p99": 108.78628297668436
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 193.2768151164055,
+            "p95": 276.58681124448776,
+            "p99": 277.4108877778053
+          }
+        }
+      },
+      "phase": "diagnostic",
+      "profiled": true,
+      "repeat": 1,
+      "run_id": "diagnostic-mixed-upstream-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 11.545,
+          "p95": 583.4404999999999,
+          "p99": 1103.7849499999857
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 6.358002,
+            "p50": 0.5858985,
+            "p95": 1.1029309,
+            "p99": 4.835445740000004
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 8.351575,
+            "p50": 1.3433355,
+            "p95": 2.2357573,
+            "p99": 6.579538990000005
+          },
+          "first_token_to_finish_ms": {
+            "max": 4019.540257,
+            "p50": 2383.4352025,
+            "p95": 3904.9936024,
+            "p99": 3993.93621007
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.242539,
+            "p50": 0.042483,
+            "p95": 0.07552374999999997,
+            "p99": 0.19551463000000013
+          },
+          "prefill_start_to_end_ms": {
+            "max": 310.14339,
+            "p50": 147.1595575,
+            "p95": 307.875361,
+            "p99": 310.12451129
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 0,
+          "dynamic_decode_reserve_ratio": {
+            "max": null,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "max_consecutive_decode_only_steps": 0,
+          "reason_codes": {
+            "idle_no_runnable_batch": 2,
+            "prefill_first": 96,
+            "prefill_unavailable": 71,
+            "selected_decode": 69,
+            "selected_prefill": 25
+          },
+          "steps_with_waiting_prefill": 25,
+          "steps_without_prefill_while_waiting": 0
+        },
+        "step_record_count": 96,
+        "token_budget_utilization": 0.05869763962765957,
+        "waiting_time_ms": {
+          "max": 6.358002,
+          "p50": 0.5858985,
+          "p95": 1.1029309,
+          "p99": 4.835445740000004
+        }
+      },
+      "seed": 20261211000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.03333333333333333,
+      "source": "results/diagnostic/diagnostic-mixed-upstream-r1.summary.json",
+      "tpot_ms": {
+        "max": 125.38182939733228,
+        "p50": 76.39589733711927,
+        "p95": 114.27222348339488,
+        "p99": 123.43508371182027
+      },
+      "trace_fingerprint": "d82a264da25e1286c98737e340e4bf9e5c3476bd4c1e194c18e0d1bb7fc0a3d7",
+      "ttft_ms": {
+        "max": 452.604953199625,
+        "p50": 267.23377127200365,
+        "p95": 402.29516392573714,
+        "p99": 438.17514067515737
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "upstream",
+      "workload": "mixed"
+    },
+    {
+      "chunk_cap": 512,
+      "client_queue_delay_ms": {
+        "max": 2.14538536965847,
+        "p50": 0.9329803287982941,
+        "p95": 2.0612694323062897,
+        "p99": 2.127173636108637
+      },
+      "completed_rps": 5.552545136818062,
+      "counts": {
+        "actual_output_tokens": 1040,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1040,
+        "expected_requests": 30,
+        "output_tokens": 1040,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 4177.192375063896,
+        "p50": 2475.1294469460845,
+        "p95": 4115.522445645183,
+        "p99": 4174.924729838967
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 37043.0,
+        "memory_mean_mib": 37020.25,
+        "samples": 24,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 92.875
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 95.47,
+        "temperature_c": 43.0,
+        "utilization": 0.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 37.79,
+        "temperature_c": 39.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 5.402927713468671,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 65.36843150012916,
+            "p95": 84.24379742674289,
+            "p99": 87.44331371159323
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 897.5384626537561,
+            "p95": 972.4678015336394,
+            "p99": 998.8613216206431
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 76.43509178381899,
+            "p95": 78.71364032768685,
+            "p99": 78.71377443813759
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 279.9798483029008,
+            "p95": 375.1442369073629,
+            "p99": 397.466661259532
+          }
+        }
+      },
+      "phase": "diagnostic",
+      "profiled": true,
+      "repeat": 1,
+      "run_id": "diagnostic-mixed-v1-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 120.32499999999999,
+          "p95": 782.45345,
+          "p99": 854.02379
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 373.737452,
+            "p50": 17.993868,
+            "p95": 203.47666544999998,
+            "p99": 325.23289039000014
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 374.381994,
+            "p50": 19.4935695,
+            "p95": 204.2309211,
+            "p99": 325.90786122000014
+          },
+          "first_token_to_finish_ms": {
+            "max": 3728.235719,
+            "p50": 1886.088314,
+            "p95": 3634.3573747,
+            "p99": 3711.26648181
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.666965,
+            "p50": 0.039747000000000005,
+            "p95": 0.1972799499999994,
+            "p99": 0.5587419300000003
+          },
+          "prefill_start_to_end_ms": {
+            "max": 863.706558,
+            "p50": 378.6710575,
+            "p95": 812.7914415999999,
+            "p99": 853.1766185600001
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 49,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.5,
+            "p50": 0.5,
+            "p95": 0.5,
+            "p99": 0.5
+          },
+          "max_consecutive_decode_only_steps": 0,
+          "reason_codes": {
+            "decode_reserved": 21,
+            "decode_selected": 61,
+            "idle_no_runnable_batch": 3,
+            "prefill_selected": 25,
+            "step_level_interleaving": 110,
+            "token_budget_enforced": 110
+          },
+          "steps_with_waiting_prefill": 74,
+          "steps_without_prefill_while_waiting": 49
+        },
+        "step_record_count": 110,
+        "token_budget_utilization": 0.10313230140186916,
+        "waiting_time_ms": {
+          "max": 373.737452,
+          "p50": 17.993868,
+          "p95": 203.47666544999998,
+          "p99": 325.23289039000014
+        }
+      },
+      "seed": 20261211000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/diagnostic/diagnostic-mixed-v1-r1.summary.json",
+      "tpot_ms": {
+        "max": 88.2431927828058,
+        "p50": 63.71468642849324,
+        "p95": 79.48110056529686,
+        "p99": 85.7319526194979
+      },
+      "trace_fingerprint": "d82a264da25e1286c98737e340e4bf9e5c3476bd4c1e194c18e0d1bb7fc0a3d7",
+      "ttft_ms": {
+        "max": 1005.4597016423941,
+        "p50": 481.89953807741404,
+        "p95": 928.6499719135463,
+        "p99": 984.1982549056412
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "v1",
+      "workload": "mixed"
+    },
+    {
+      "chunk_cap": 512,
+      "client_queue_delay_ms": {
+        "max": 2.1903589367866516,
+        "p50": 0.8125593885779381,
+        "p95": 2.018937934190035,
+        "p99": 2.147854268550873
+      },
+      "completed_rps": 5.67681862495874,
+      "counts": {
+        "actual_output_tokens": 1040,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1040,
+        "expected_requests": 30,
+        "output_tokens": 1040,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 4544.233730062842,
+        "p50": 2857.4312245473266,
+        "p95": 4405.753624159843,
+        "p99": 4516.004545912147
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 36969.0,
+        "memory_mean_mib": 36968.333333333336,
+        "samples": 24,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 91.66666666666667
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 94.86,
+        "temperature_c": 42.0,
+        "utilization": 0.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 38.31,
+        "temperature_c": 37.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 5.284650079905987,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 84.23945956653165,
+            "p95": 123.41873312609329,
+            "p99": 127.88447081742267
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 542.5161542370915,
+            "p95": 635.2944180369377,
+            "p99": 644.2370182275772
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 100.55890829180893,
+            "p95": 135.74348473516494,
+            "p99": 136.24479793821988
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 211.77538484334946,
+            "p95": 324.1581956855952,
+            "p99": 343.01425447687507
+          }
+        }
+      },
+      "phase": "diagnostic",
+      "profiled": true,
+      "repeat": 1,
+      "run_id": "diagnostic-mixed-v2-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 127.064,
+          "p95": 612.7827999999996,
+          "p99": 766.899
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 157.886345,
+            "p50": 0.825914,
+            "p95": 91.7084515,
+            "p99": 138.86674053000004
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 158.668757,
+            "p50": 1.524243,
+            "p95": 92.40904499999999,
+            "p99": 139.63399510000005
+          },
+          "first_token_to_finish_ms": {
+            "max": 4193.172635,
+            "p50": 2532.480106,
+            "p95": 3970.6467487,
+            "p99": 4133.35846431
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.061787,
+            "p50": 0.039018,
+            "p95": 0.05716144999999999,
+            "p99": 0.06100661
+          },
+          "prefill_start_to_end_ms": {
+            "max": 583.680345,
+            "p50": 222.1204755,
+            "p95": 532.8657515999998,
+            "p99": 575.76847626
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 19,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.5925925925925926,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 49,
+            "decode_selected": 18,
+            "idle_no_runnable_batch": 2,
+            "max_decode_only_prefill_guarantee": 19,
+            "prefill_selected": 40,
+            "prefill_urgent": 37,
+            "step_level_interleaving": 109,
+            "token_budget_enforced": 109
+          },
+          "steps_with_waiting_prefill": 59,
+          "steps_without_prefill_while_waiting": 19
+        },
+        "step_record_count": 109,
+        "token_budget_utilization": 0.10313230140186916,
+        "waiting_time_ms": {
+          "max": 157.886345,
+          "p50": 0.825914,
+          "p95": 91.7084515,
+          "p99": 138.86674053000004
+        }
+      },
+      "seed": 20261211000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/diagnostic/diagnostic-mixed-v2-r1.summary.json",
+      "tpot_ms": {
+        "max": 136.3701262389836,
+        "p50": 79.9979959674021,
+        "p95": 132.2880816182218,
+        "p99": 135.96629060318935
+      },
+      "trace_fingerprint": "d82a264da25e1286c98737e340e4bf9e5c3476bd4c1e194c18e0d1bb7fc0a3d7",
+      "ttft_ms": {
+        "max": 646.4726682752371,
+        "p50": 322.23793491721153,
+        "p95": 606.8027485162019,
+        "p99": 639.2689070105553
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "v2",
+      "workload": "mixed"
+    },
+    {
+      "chunk_cap": 1024,
+      "client_queue_delay_ms": {
+        "max": 3.8924217224121094,
+        "p50": 0.5675069987773895,
+        "p95": 1.603761129081249,
+        "p99": 3.235062677413227
+      },
+      "completed_rps": 6.89950855719497,
+      "counts": {
+        "actual_output_tokens": 1248,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1248,
+        "expected_requests": 30,
+        "output_tokens": 1248,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 3593.658162280917,
+        "p50": 2327.902371995151,
+        "p95": 3543.057424854487,
+        "p99": 3584.854994341731
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 37005.0,
+        "memory_mean_mib": 37004.8,
+        "samples": 20,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 93.95
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 100.41,
+        "temperature_c": 45.0,
+        "utilization": 72.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 67.77,
+        "temperature_c": 43.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 4.348135776817799,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 90.92604567607245,
+            "p95": 104.50619468465447,
+            "p99": 104.55190749838948
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 443.2944757863879,
+            "p95": 450.01945924013853,
+            "p99": 451.3099720701575
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 50.87154560742226,
+            "p95": 73.38494992161048,
+            "p99": 74.76855274170954
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 206.31392300128937,
+            "p95": 382.60584929957975,
+            "p99": 393.9582998678088
+          }
+        }
+      },
+      "phase": "dev",
+      "profiled": false,
+      "repeat": 1,
+      "run_id": "dev-long-prefill-interference-chunk1024-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 110.487,
+          "p95": 463.77269999999874,
+          "p99": 600.3508899999998
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 165.840424,
+            "p50": 1.1153015,
+            "p95": 164.54875714999997,
+            "p99": 165.61121931
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 166.294405,
+            "p50": 1.9656479999999998,
+            "p95": 164.934237,
+            "p99": 166.03739366000002
+          },
+          "first_token_to_finish_ms": {
+            "max": 3507.290541,
+            "p50": 1987.9723170000002,
+            "p95": 3355.111499149999,
+            "p99": 3502.75069714
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.057733,
+            "p50": 0.0253235,
+            "p95": 0.04523764999999999,
+            "p99": 0.05424024000000001
+          },
+          "prefill_start_to_end_ms": {
+            "max": 411.483578,
+            "p50": 85.6598705,
+            "p95": 407.35378504999994,
+            "p99": 411.40472903
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 12,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.6,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 32,
+            "decode_selected": 47,
+            "idle_no_runnable_batch": 4,
+            "max_decode_only_prefill_guarantee": 12,
+            "prefill_selected": 25,
+            "prefill_urgent": 18,
+            "step_level_interleaving": 108,
+            "token_budget_enforced": 108
+          },
+          "steps_with_waiting_prefill": 37,
+          "steps_without_prefill_while_waiting": 12
+        },
+        "step_record_count": 108,
+        "token_budget_utilization": 0.07493239182692307,
+        "waiting_time_ms": {
+          "max": 165.840424,
+          "p50": 1.1153015,
+          "p95": 164.54875714999997,
+          "p99": 165.61121931
+        }
+      },
+      "seed": 20261221000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/dev/dev-long-prefill-interference-chunk1024-r1.summary.json",
+      "tpot_ms": {
+        "max": 104.56333570182323,
+        "p50": 52.19377639525114,
+        "p95": 103.87955041602254,
+        "p99": 104.49705212190747
+      },
+      "trace_fingerprint": "a0333cde2ed38f83faf387319c3f54ec704a328d8134db1104804830ddc1b151",
+      "ttft_ms": {
+        "max": 451.6326002776623,
+        "p50": 268.35842337459326,
+        "p95": 444.4501877762377,
+        "p99": 449.76135667413473
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "chunk1024",
+      "workload": "long-prefill-interference"
+    },
+    {
+      "chunk_cap": 2048,
+      "client_queue_delay_ms": {
+        "max": 6.456572562456131,
+        "p50": 0.8362475782632828,
+        "p95": 1.8577032722532738,
+        "p99": 5.170214325189594
+      },
+      "completed_rps": 6.921136556543364,
+      "counts": {
+        "actual_output_tokens": 1248,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1248,
+        "expected_requests": 30,
+        "output_tokens": 1248,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 3500.0216737389565,
+        "p50": 2286.4099219441414,
+        "p95": 3464.181585982442,
+        "p99": 3491.491085458547
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 37049.0,
+        "memory_mean_mib": 37049.0,
+        "samples": 20,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 94.35
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 100.17,
+        "temperature_c": 46.0,
+        "utilization": 39.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 64.97,
+        "temperature_c": 43.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 4.334548199549317,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 76.63594291855892,
+            "p95": 97.41436463470261,
+            "p99": 97.54309340690573
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 433.75138100236654,
+            "p95": 438.91091737896204,
+            "p99": 439.1162084415555
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 49.843065579362374,
+            "p95": 71.27560606186692,
+            "p99": 72.79834741250949
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 193.24988685548306,
+            "p95": 386.98237184435123,
+            "p99": 388.2739496976137
+          }
+        }
+      },
+      "phase": "dev",
+      "profiled": false,
+      "repeat": 1,
+      "run_id": "dev-long-prefill-interference-chunk2048-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 100.03,
+          "p95": 513.4591999999998,
+          "p99": 639.7392799999998
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 280.492017,
+            "p50": 0.9085019999999999,
+            "p95": 279.75474205,
+            "p99": 280.31217785
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 280.989288,
+            "p50": 1.3737650000000001,
+            "p95": 280.19093555,
+            "p99": 280.7887153
+          },
+          "first_token_to_finish_ms": {
+            "max": 3414.059984,
+            "p50": 1959.491032,
+            "p95": 3251.665941749999,
+            "p99": 3410.46122146
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.045203,
+            "p50": 0.0131985,
+            "p95": 0.037394749999999984,
+            "p99": 0.04363874000000001
+          },
+          "prefill_start_to_end_ms": {
+            "max": 394.28792,
+            "p50": 83.9123155,
+            "p95": 390.3064161,
+            "p99": 393.46752855999995
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 12,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.6,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 14,
+            "decode_selected": 68,
+            "hard_urgent_prefill": 6,
+            "idle_no_runnable_batch": 4,
+            "max_decode_only_prefill_guarantee": 12,
+            "prefill_selected": 19,
+            "prefill_urgent": 6,
+            "step_level_interleaving": 105,
+            "token_budget_enforced": 105
+          },
+          "steps_with_waiting_prefill": 31,
+          "steps_without_prefill_while_waiting": 12
+        },
+        "step_record_count": 105,
+        "token_budget_utilization": 0.07715810643564357,
+        "waiting_time_ms": {
+          "max": 280.492017,
+          "p50": 0.9085019999999999,
+          "p95": 279.75474205,
+          "p99": 280.31217785
+        }
+      },
+      "seed": 20261221000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/dev/dev-long-prefill-interference-chunk2048-r1.summary.json",
+      "tpot_ms": {
+        "max": 97.57527559995651,
+        "p50": 50.8681451558327,
+        "p95": 87.81020666162168,
+        "p99": 97.38861888026199
+      },
+      "trace_fingerprint": "a0333cde2ed38f83faf387319c3f54ec704a328d8134db1104804830ddc1b151",
+      "ttft_ms": {
+        "max": 439.16753120720387,
+        "p50": 258.6614489555359,
+        "p95": 436.6940274834633,
+        "p99": 438.86985916644335
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "chunk2048",
+      "workload": "long-prefill-interference"
+    },
+    {
+      "chunk_cap": 512,
+      "client_queue_delay_ms": {
+        "max": 2.077452838420868,
+        "p50": 0.8033318445086479,
+        "p95": 1.8854278139770027,
+        "p99": 2.032212223857641
+      },
+      "completed_rps": 6.864964703265603,
+      "counts": {
+        "actual_output_tokens": 1248,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1248,
+        "expected_requests": 30,
+        "output_tokens": 1248,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 3684.636114165187,
+        "p50": 2358.57692360878,
+        "p95": 3640.2483307756484,
+        "p99": 3677.418911922723
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 36951.0,
+        "memory_mean_mib": 36950.8,
+        "samples": 20,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 94.1
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 99.33,
+        "temperature_c": 46.0,
+        "utilization": 9.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 64.46,
+        "temperature_c": 43.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 4.370015185326338,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 92.20987682541212,
+            "p95": 119.40401333073775,
+            "p99": 119.4117437551419
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 485.14924105256796,
+            "p95": 527.8424751013517,
+            "p99": 528.1249206513166
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 52.8199466420932,
+            "p95": 75.76371358430131,
+            "p99": 76.75155919005579
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 177.1407062187791,
+            "p95": 220.9463106468319,
+            "p99": 227.85050965845585
+          }
+        }
+      },
+      "phase": "dev",
+      "profiled": false,
+      "repeat": 1,
+      "run_id": "dev-long-prefill-interference-v2-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 116.858,
+          "p95": 368.3643,
+          "p99": 497.83458
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 84.344912,
+            "p50": 0.6308285,
+            "p95": 83.44513085,
+            "p99": 84.09530117
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 84.762656,
+            "p50": 0.9992274999999999,
+            "p95": 83.81774055,
+            "p99": 84.50035999
+          },
+          "first_token_to_finish_ms": {
+            "max": 3600.501019,
+            "p50": 2171.97789,
+            "p95": 3511.4013603999992,
+            "p99": 3595.8973661500004
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.051111,
+            "p50": 0.0269125,
+            "p95": 0.03430019999999999,
+            "p99": 0.04679232000000001
+          },
+          "prefill_start_to_end_ms": {
+            "max": 469.76717,
+            "p50": 118.9652155,
+            "p95": 460.50840084999993,
+            "p99": 469.69892952
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 16,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.6,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 47,
+            "decode_selected": 29,
+            "idle_no_runnable_batch": 4,
+            "max_decode_only_prefill_guarantee": 16,
+            "prefill_selected": 35,
+            "prefill_urgent": 30,
+            "step_level_interleaving": 115,
+            "token_budget_enforced": 115
+          },
+          "steps_with_waiting_prefill": 51,
+          "steps_without_prefill_while_waiting": 16
+        },
+        "step_record_count": 115,
+        "token_budget_utilization": 0.07020692567567567,
+        "waiting_time_ms": {
+          "max": 84.344912,
+          "p50": 0.6308285,
+          "p95": 83.44513085,
+          "p99": 84.09530117
+        }
+      },
+      "seed": 20261221000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/dev/dev-long-prefill-interference-v2-r1.summary.json",
+      "tpot_ms": {
+        "max": 119.41367636124293,
+        "p50": 55.05034596996104,
+        "p95": 113.6639094042281,
+        "p99": 119.40246724585694
+      },
+      "trace_fingerprint": "a0333cde2ed38f83faf387319c3f54ec704a328d8134db1104804830ddc1b151",
+      "ttft_ms": {
+        "max": 528.1955320388079,
+        "p50": 179.08489424735308,
+        "p95": 508.9471817947923,
+        "p99": 527.7859859913588
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "v2",
+      "workload": "long-prefill-interference"
+    },
+    {
+      "chunk_cap": 1024,
+      "client_queue_delay_ms": {
+        "max": 2.201370894908905,
+        "p50": 0.8268300443887711,
+        "p95": 1.8886341713368888,
+        "p99": 2.1191860921680927
+      },
+      "completed_rps": 5.643307249513128,
+      "counts": {
+        "actual_output_tokens": 1040,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1040,
+        "expected_requests": 30,
+        "output_tokens": 1040,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 3982.2760820388794,
+        "p50": 2642.316530458629,
+        "p95": 3740.787025354802,
+        "p99": 3926.0426225699484
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 37101.0,
+        "memory_mean_mib": 37032.666666666664,
+        "samples": 24,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 92.0
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 100.18,
+        "temperature_c": 45.0,
+        "utilization": 0.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 64.18,
+        "temperature_c": 41.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 5.316031659021974,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 86.84022445231676,
+            "p95": 114.4865744597008,
+            "p99": 117.17580086882076
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 441.581666469574,
+            "p95": 631.8725039251148,
+            "p99": 676.788829062134
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 82.00266807461563,
+            "p95": 109.11490735395446,
+            "p99": 112.72659593221286
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 198.25466722249985,
+            "p95": 395.57260228320956,
+            "p99": 407.4636026285589
+          }
+        }
+      },
+      "phase": "dev",
+      "profiled": false,
+      "repeat": 1,
+      "run_id": "dev-mixed-chunk1024-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 104.4235,
+          "p95": 427.8159499999998,
+          "p99": 452.92457999999993
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 146.325875,
+            "p50": 0.912466,
+            "p95": 93.817759,
+            "p99": 131.11860531000005
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 146.736612,
+            "p50": 1.7460225,
+            "p95": 94.1708045,
+            "p99": 131.50776109000006
+          },
+          "first_token_to_finish_ms": {
+            "max": 3637.806545,
+            "p50": 2429.2854085,
+            "p95": 3347.1725502499994,
+            "p99": 3571.64014442
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.053642,
+            "p50": 0.028497500000000002,
+            "p95": 0.0429055,
+            "p99": 0.05066544000000001
+          },
+          "prefill_start_to_end_ms": {
+            "max": 487.204101,
+            "p50": 151.37816650000002,
+            "p95": 466.01262449999996,
+            "p99": 481.06382022
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 18,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.6,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 37,
+            "decode_selected": 38,
+            "idle_no_runnable_batch": 4,
+            "max_decode_only_prefill_guarantee": 18,
+            "prefill_selected": 29,
+            "prefill_urgent": 17,
+            "step_level_interleaving": 108,
+            "token_budget_enforced": 108
+          },
+          "steps_with_waiting_prefill": 47,
+          "steps_without_prefill_while_waiting": 18
+        },
+        "step_record_count": 108,
+        "token_budget_utilization": 0.10610727163461539,
+        "waiting_time_ms": {
+          "max": 146.325875,
+          "p50": 0.912466,
+          "p95": 93.817759,
+          "p99": 131.11860531000005
+        }
+      },
+      "seed": 20261221000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/dev/dev-mixed-chunk1024-r1.summary.json",
+      "tpot_ms": {
+        "max": 117.84810747110075,
+        "p50": 71.25574571255399,
+        "p95": 112.16635029282301,
+        "p99": 116.624716546747
+      },
+      "trace_fingerprint": "e2cb0172fc0b4d4e16f91655aa95804bcae5bf2842cd42ae494e8d518571ff35",
+      "ttft_ms": {
+        "max": 688.0179103463888,
+        "p50": 265.6785985454917,
+        "p95": 551.0568004101515,
+        "p99": 651.8353150971235
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "chunk1024",
+      "workload": "mixed"
+    },
+    {
+      "chunk_cap": 2048,
+      "client_queue_delay_ms": {
+        "max": 2.131124958395958,
+        "p50": 0.6941678002476692,
+        "p95": 1.9875098951160906,
+        "p99": 2.094370909035206
+      },
+      "completed_rps": 5.696165438910167,
+      "counts": {
+        "actual_output_tokens": 1040,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1040,
+        "expected_requests": 30,
+        "output_tokens": 1040,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 3657.12727047503,
+        "p50": 2583.600800484419,
+        "p95": 3523.160639032721,
+        "p99": 3634.6021368540823
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 37049.0,
+        "memory_mean_mib": 37049.0,
+        "samples": 24,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 94.91666666666667
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 99.09,
+        "temperature_c": 44.0,
+        "utilization": 72.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 65.47,
+        "temperature_c": 39.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 5.266700962558389,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 88.84578240254234,
+            "p95": 105.84197879859036,
+            "p99": 108.3904761250221
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 278.2346298918128,
+            "p95": 447.51850543543685,
+            "p99": 481.04819213971496
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 77.60633337918831,
+            "p95": 104.13965924197564,
+            "p99": 110.90715926221532
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 216.50987397879362,
+            "p95": 403.72263630852103,
+            "p99": 403.81452141329646
+          }
+        }
+      },
+      "phase": "dev",
+      "profiled": false,
+      "repeat": 1,
+      "run_id": "dev-mixed-chunk2048-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 97.32,
+          "p95": 404.4935999999999,
+          "p99": 595.3621599999991
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 89.155724,
+            "p50": 12.875064499999999,
+            "p95": 87.19937805,
+            "p99": 88.65057097
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 89.508441,
+            "p50": 13.6213075,
+            "p95": 87.55307389999999,
+            "p99": 88.99649704000001
+          },
+          "first_token_to_finish_ms": {
+            "max": 3365.942657,
+            "p50": 2377.5044495,
+            "p95": 3214.0149517499995,
+            "p99": 3321.8869273900004
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.110515,
+            "p50": 0.0312295,
+            "p95": 0.08699834999999995,
+            "p99": 0.10610903000000002
+          },
+          "prefill_start_to_end_ms": {
+            "max": 435.262016,
+            "p50": 175.5820195,
+            "p95": 250.07421395,
+            "p99": 381.5629416200002
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 13,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.6,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 31,
+            "decode_selected": 46,
+            "idle_no_runnable_batch": 4,
+            "max_decode_only_prefill_guarantee": 13,
+            "prefill_selected": 24,
+            "prefill_urgent": 11,
+            "step_level_interleaving": 105,
+            "token_budget_enforced": 105
+          },
+          "steps_with_waiting_prefill": 37,
+          "steps_without_prefill_while_waiting": 13
+        },
+        "step_record_count": 105,
+        "token_budget_utilization": 0.10925897277227722,
+        "waiting_time_ms": {
+          "max": 89.155724,
+          "p50": 12.875064499999999,
+          "p95": 87.19937805,
+          "p99": 88.65057097
+        }
+      },
+      "seed": 20261221000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/dev/dev-mixed-chunk2048-r1.summary.json",
+      "tpot_ms": {
+        "max": 112.59903426727523,
+        "p50": 69.4564964844536,
+        "p95": 105.84197879859033,
+        "p99": 111.56331846218812
+      },
+      "trace_fingerprint": "e2cb0172fc0b4d4e16f91655aa95804bcae5bf2842cd42ae494e8d518571ff35",
+      "ttft_ms": {
+        "max": 489.43061381578445,
+        "p50": 256.34405482560396,
+        "p95": 403.72263630852103,
+        "p99": 464.6086086891592
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "chunk2048",
+      "workload": "mixed"
+    },
+    {
+      "chunk_cap": 512,
+      "client_queue_delay_ms": {
+        "max": 2.0220614969730377,
+        "p50": 1.0264413431286812,
+        "p95": 1.7244930379092684,
+        "p99": 1.9724936038255694
+      },
+      "completed_rps": 5.564822831032774,
+      "counts": {
+        "actual_output_tokens": 1040,
+        "actual_requests": 30,
+        "errors": 0,
+        "expected_output_tokens": 1040,
+        "expected_requests": 30,
+        "output_tokens": 1040,
+        "requests": 30,
+        "successful_requests": 30
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 4305.809535086155,
+        "p50": 2708.6583096534014,
+        "p95": 4025.68861991167,
+        "p99": 4249.729173015803
+      },
+      "goodput_rps": 0.0,
+      "gpu": {
+        "memory_max_mib": 37023.0,
+        "memory_mean_mib": 37004.833333333336,
+        "samples": 24,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 94.79166666666667
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 98.09,
+        "temperature_c": 41.0,
+        "utilization": 72.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 35.91,
+        "temperature_c": 34.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 5.391007209196687,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 86.83622364074952,
+            "p95": 125.82978915062642,
+            "p99": 128.82100914995516
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 576.0370250791311,
+            "p95": 725.2762337215245,
+            "p99": 753.7110228277743
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 95.1351403137264,
+            "p95": 114.46042912404822,
+            "p99": 118.09099077449545
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 154.67564668506384,
+            "p95": 376.7281558364629,
+            "p99": 389.7057371586561
+          }
+        }
+      },
+      "phase": "dev",
+      "profiled": false,
+      "repeat": 1,
+      "run_id": "dev-mixed-v2-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 114.216,
+          "p95": 446.3584,
+          "p99": 525.4712799999999
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 90.889347,
+            "p50": 1.057714,
+            "p95": 90.4071826,
+            "p99": 90.84546449
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 91.349209,
+            "p50": 1.9636985,
+            "p95": 90.8017295,
+            "p99": 91.28738187
+          },
+          "first_token_to_finish_ms": {
+            "max": 4002.766958,
+            "p50": 2484.6209264999998,
+            "p95": 3571.908744549999,
+            "p99": 3928.41477672
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.061751,
+            "p50": 0.028271,
+            "p95": 0.037368549999999986,
+            "p99": 0.05528574000000002
+          },
+          "prefill_start_to_end_ms": {
+            "max": 594.886068,
+            "p50": 215.1441745,
+            "p95": 590.8727729,
+            "p99": 594.87666736
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 30,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 20,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.5916666666666667,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 52,
+            "decode_selected": 21,
+            "idle_no_runnable_batch": 4,
+            "max_decode_only_prefill_guarantee": 20,
+            "prefill_selected": 42,
+            "prefill_urgent": 33,
+            "step_level_interleaving": 119,
+            "token_budget_enforced": 119
+          },
+          "steps_with_waiting_prefill": 62,
+          "steps_without_prefill_while_waiting": 20
+        },
+        "step_record_count": 119,
+        "token_budget_utilization": 0.09595788043478261,
+        "waiting_time_ms": {
+          "max": 90.889347,
+          "p50": 1.057714,
+          "p95": 90.4071826,
+          "p99": 90.84546449
+        }
+      },
+      "seed": 20261221000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.0,
+      "source": "results/dev/dev-mixed-v2-r1.summary.json",
+      "tpot_ms": {
+        "max": 129.56881414978736,
+        "p50": 72.51781808121076,
+        "p95": 120.2423123731624,
+        "p99": 127.1592202614392
+      },
+      "trace_fingerprint": "e2cb0172fc0b4d4e16f91655aa95804bcae5bf2842cd42ae494e8d518571ff35",
+      "ttft_ms": {
+        "max": 760.8197201043367,
+        "p50": 332.0370940491557,
+        "p95": 675.9593767113984,
+        "p99": 737.9139177687467
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "v2",
+      "workload": "mixed"
+    },
+    {
+      "chunk_cap": 1024,
+      "client_queue_delay_ms": {
+        "max": 5.209874361753464,
+        "p50": 0.8959108963608742,
+        "p95": 1.7868159338831897,
+        "p99": 3.9340171031653863
+      },
+      "completed_rps": 11.014372019532154,
+      "counts": {
+        "actual_output_tokens": 992,
+        "actual_requests": 40,
+        "errors": 0,
+        "expected_output_tokens": 992,
+        "expected_requests": 40,
+        "output_tokens": 992,
+        "requests": 40,
+        "successful_requests": 40
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 2803.380688652396,
+        "p50": 1705.8543488383293,
+        "p95": 2158.349149022251,
+        "p99": 2623.3736479096115
+      },
+      "goodput_rps": 1.1014372019532153,
+      "gpu": {
+        "memory_max_mib": 37005.0,
+        "memory_mean_mib": 37004.17647058824,
+        "samples": 17,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 88.29411764705883
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 101.08,
+        "temperature_c": 46.0,
+        "utilization": 0.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 64.77,
+        "temperature_c": 43.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 3.631618754938245,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 52.99580728094424,
+            "p95": 73.54303646472192,
+            "p99": 75.27751683227477
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 449.59423411637545,
+            "p95": 475.5947564728558,
+            "p99": 478.31371823325753
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 68.72201921499294,
+            "p95": 88.05394802323502,
+            "p99": 89.09166373474443
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 142.37169176340103,
+            "p95": 359.5386678352952,
+            "p99": 394.137307908386
+          }
+        }
+      },
+      "phase": "dev",
+      "profiled": false,
+      "repeat": 1,
+      "run_id": "dev-starvation-stress-chunk1024-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 128.3545,
+          "p95": 471.3202999999999,
+          "p99": 730.3015400000002
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 163.968337,
+            "p50": 25.4600385,
+            "p95": 155.47323389999997,
+            "p99": 163.96379622999999
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 164.488992,
+            "p50": 25.8245685,
+            "p95": 155.90848294999995,
+            "p99": 164.48426598
+          },
+          "first_token_to_finish_ms": {
+            "max": 2330.772379,
+            "p50": 1566.824434,
+            "p95": 2017.9271796499997,
+            "p99": 2217.6399212499996
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.103129,
+            "p50": 0.025999,
+            "p95": 0.04023754999999998,
+            "p99": 0.08124336999999995
+          },
+          "prefill_start_to_end_ms": {
+            "max": 420.426111,
+            "p50": 72.1659925,
+            "p95": 399.9272693,
+            "p99": 417.45727149
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 40,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 20,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.5928571428571429,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 36,
+            "decode_selected": 28,
+            "idle_no_runnable_batch": 4,
+            "max_decode_only_prefill_guarantee": 20,
+            "prefill_selected": 30,
+            "prefill_urgent": 12,
+            "step_level_interleaving": 98,
+            "token_budget_enforced": 98
+          },
+          "steps_with_waiting_prefill": 50,
+          "steps_without_prefill_while_waiting": 20
+        },
+        "step_record_count": 98,
+        "token_budget_utilization": 0.06050531914893617,
+        "waiting_time_ms": {
+          "max": 163.968337,
+          "p50": 25.4600385,
+          "p95": 155.47323389999997,
+          "p99": 163.96379622999999
+        }
+      },
+      "seed": 20261221000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.1,
+      "source": "results/dev/dev-starvation-stress-chunk1024-r1.summary.json",
+      "tpot_ms": {
+        "max": 89.4594023247128,
+        "p50": 68.0276017393107,
+        "p95": 87.95934199234067,
+        "p99": 89.04963646731947
+      },
+      "trace_fingerprint": "18a37a195e9025bca92e0e8b6a853c56b1ed316a4c7f54e96f6b92c1fae2369f",
+      "ttft_ms": {
+        "max": 478.99345867335796,
+        "p50": 167.41642728447914,
+        "p95": 443.52714521810407,
+        "p99": 470.15683295205235
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "chunk1024",
+      "workload": "starvation-stress"
+    },
+    {
+      "chunk_cap": 2048,
+      "client_queue_delay_ms": {
+        "max": 7.887482643127441,
+        "p50": 0.8572395890951157,
+        "p95": 3.1325032934546355,
+        "p99": 7.586435582488775
+      },
+      "completed_rps": 11.100215817854275,
+      "counts": {
+        "actual_output_tokens": 992,
+        "actual_requests": 40,
+        "errors": 0,
+        "expected_output_tokens": 992,
+        "expected_requests": 40,
+        "output_tokens": 992,
+        "requests": 40,
+        "successful_requests": 40
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 2666.637433692813,
+        "p50": 1656.7532354965806,
+        "p95": 2054.4812739826734,
+        "p99": 2510.2147912792857
+      },
+      "goodput_rps": 1.9425377681244982,
+      "gpu": {
+        "memory_max_mib": 37049.0,
+        "memory_mean_mib": 37049.0,
+        "samples": 16,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 88.5625
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 101.36,
+        "temperature_c": 46.0,
+        "utilization": 0.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 69.41,
+        "temperature_c": 43.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 3.6035335399210453,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 51.18980285741629,
+            "p95": 71.5981007373381,
+            "p99": 73.38930804462683
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 440.70639181882143,
+            "p95": 443.6973998323083,
+            "p99": 443.9256115630269
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 66.97463215855153,
+            "p95": 83.60426830451775,
+            "p99": 84.39875637059626
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 130.6080436334014,
+            "p95": 389.31385800242424,
+            "p99": 435.86617400869727
+          }
+        }
+      },
+      "phase": "dev",
+      "profiled": false,
+      "repeat": 1,
+      "run_id": "dev-starvation-stress-chunk2048-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 114.8475,
+          "p95": 417.80125,
+          "p99": 800.3749
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 337.3454,
+            "p50": 13.268181499999999,
+            "p95": 282.0387772999999,
+            "p99": 326.22800969
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 337.797801,
+            "p50": 13.997462,
+            "p95": 282.5162202499999,
+            "p99": 326.67715731
+          },
+          "first_token_to_finish_ms": {
+            "max": 2277.754036,
+            "p50": 1529.2565075,
+            "p95": 1909.4613968,
+            "p99": 2134.2077655999997
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.036803,
+            "p50": 0.024921,
+            "p95": 0.032011,
+            "p99": 0.035215699999999996
+          },
+          "prefill_start_to_end_ms": {
+            "max": 397.232205,
+            "p50": 79.83483749999999,
+            "p95": 391.52061405,
+            "p99": 396.88517247000004
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 40,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 19,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.5929802955665024,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 22,
+            "decode_selected": 44,
+            "hard_urgent_prefill": 3,
+            "idle_no_runnable_batch": 4,
+            "max_decode_only_prefill_guarantee": 19,
+            "prefill_selected": 26,
+            "prefill_urgent": 4,
+            "step_level_interleaving": 96,
+            "token_budget_enforced": 96
+          },
+          "steps_with_waiting_prefill": 45,
+          "steps_without_prefill_while_waiting": 19
+        },
+        "step_record_count": 96,
+        "token_budget_utilization": 0.06182065217391304,
+        "waiting_time_ms": {
+          "max": 337.3454,
+          "p50": 13.268181499999999,
+          "p95": 282.0387772999999,
+          "p99": 326.22800969
+        }
+      },
+      "seed": 20261221000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.175,
+      "source": "results/dev/dev-starvation-stress-chunk2048-r1.summary.json",
+      "tpot_ms": {
+        "max": 84.75098734640557,
+        "p50": 65.44638299585685,
+        "p95": 83.56684301777378,
+        "p99": 84.35850140193234
+      },
+      "trace_fingerprint": "18a37a195e9025bca92e0e8b6a853c56b1ed316a4c7f54e96f6b92c1fae2369f",
+      "ttft_ms": {
+        "max": 443.98266449570656,
+        "p50": 137.71373964846134,
+        "p95": 442.0933611690998,
+        "p99": 443.33817292004824
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "chunk2048",
+      "workload": "starvation-stress"
+    },
+    {
+      "chunk_cap": 512,
+      "client_queue_delay_ms": {
+        "max": 4.244774580001831,
+        "p50": 0.7674703374505043,
+        "p95": 1.9787148572504516,
+        "p99": 3.401002474129199
+      },
+      "completed_rps": 10.918825690050799,
+      "counts": {
+        "actual_output_tokens": 992,
+        "actual_requests": 40,
+        "errors": 0,
+        "expected_output_tokens": 992,
+        "expected_requests": 40,
+        "output_tokens": 992,
+        "requests": 40,
+        "successful_requests": 40
+      },
+      "cycles": 1,
+      "e2e_ms": {
+        "max": 2890.156500041485,
+        "p50": 1741.0829775035381,
+        "p95": 2322.3598277196284,
+        "p99": 2699.532201513648
+      },
+      "goodput_rps": 1.6378238535076197,
+      "gpu": {
+        "memory_max_mib": 36949.0,
+        "memory_mean_mib": 36948.882352941175,
+        "samples": 17,
+        "utilization_max_percent": 100.0,
+        "utilization_mean_percent": 91.76470588235294
+      },
+      "gpu_after": {
+        "memory_mib": 4.0,
+        "power_w": 101.44,
+        "temperature_c": 46.0,
+        "utilization": 0.0
+      },
+      "gpu_before": {
+        "memory_mib": 4.0,
+        "power_w": 66.78,
+        "temperature_c": 44.0,
+        "utilization": 0.0
+      },
+      "implementation_fingerprint": "2ac445468a6b16cdb0999d48e831af8a368fece601c3d2d330142ce369c1fa39",
+      "measurement_denominator_s": 3.663397615775466,
+      "per_class": {
+        "long": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 52.15123650287428,
+            "p95": 74.45399050390527,
+            "p99": 76.39907525551895
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 523.4612980857491,
+            "p95": 539.7572156041861,
+            "p99": 541.6271480172873
+          }
+        },
+        "short": {
+          "tpot_ms": {
+            "max": null,
+            "p50": 70.20562802157971,
+            "p95": 91.06395691228302,
+            "p99": 91.70643392464387
+          },
+          "ttft_ms": {
+            "max": null,
+            "p50": 156.66249208152294,
+            "p95": 274.8511773534119,
+            "p99": 295.9810435771942
+          }
+        }
+      },
+      "phase": "dev",
+      "profiled": false,
+      "repeat": 1,
+      "run_id": "dev-starvation-stress-v2-r1",
+      "scheduler": {
+        "decision_latency_us": {
+          "max": null,
+          "p50": 136.181,
+          "p95": 475.596,
+          "p99": 610.605
+        },
+        "fallback_count": 0,
+        "phase_timing": {
+          "enqueue_to_first_schedule_ms": {
+            "max": 95.230119,
+            "p50": 25.292139,
+            "p95": 93.13713355,
+            "p99": 95.12293647
+          },
+          "enqueue_to_prefill_start_ms": {
+            "max": 95.617123,
+            "p50": 25.643344,
+            "p95": 93.582957,
+            "p99": 95.52951925
+          },
+          "first_token_to_finish_ms": {
+            "max": 2367.862593,
+            "p50": 1602.2838215,
+            "p95": 2076.3686926,
+            "p99": 2260.8275613899996
+          },
+          "prefill_end_to_first_token_ms": {
+            "max": 0.061218,
+            "p50": 0.0262555,
+            "p95": 0.048264199999999986,
+            "p99": 0.05758280999999999
+          },
+          "prefill_start_to_end_ms": {
+            "max": 488.816602,
+            "p50": 71.29072,
+            "p95": 476.81104345,
+            "p99": 488.24951431
+          }
+        },
+        "policy_failure_count": 0,
+        "request_sample_count": 40,
+        "starvation_count": 0,
+        "step_diagnosis": {
+          "chunk_continuation_deferred_count": 0,
+          "decode_only_steps_while_waiting": 19,
+          "dynamic_decode_reserve_ratio": {
+            "max": 0.6,
+            "p50": 0.5931034482758621,
+            "p95": 0.6,
+            "p99": 0.6
+          },
+          "max_consecutive_decode_only_steps": 1,
+          "reason_codes": {
+            "decode_reserved": 43,
+            "decode_selected": 20,
+            "idle_no_runnable_batch": 4,
+            "max_decode_only_prefill_guarantee": 19,
+            "prefill_selected": 34,
+            "prefill_urgent": 20,
+            "step_level_interleaving": 101,
+            "token_budget_enforced": 101
+          },
+          "steps_with_waiting_prefill": 53,
+          "steps_without_prefill_while_waiting": 19
+        },
+        "step_record_count": 101,
+        "token_budget_utilization": 0.0586340206185567,
+        "waiting_time_ms": {
+          "max": 95.230119,
+          "p50": 25.292139,
+          "p95": 93.13713355,
+          "p99": 95.12293647
+        }
+      },
+      "seed": 20261221000,
+      "slo": {
+        "e2e_ms": 1200.0,
+        "tpot_ms": 50.0,
+        "ttft_ms": 200.0
+      },
+      "slo_attainment": 0.15,
+      "source": "results/dev/dev-starvation-stress-v2-r1.summary.json",
+      "tpot_ms": {
+        "max": 91.87694347423056,
+        "p50": 68.66690075105947,
+        "p95": 90.977072533544,
+        "p99": 91.68694711897683
+      },
+      "trace_fingerprint": "18a37a195e9025bca92e0e8b6a853c56b1ed316a4c7f54e96f6b92c1fae2369f",
+      "ttft_ms": {
+        "max": 542.0946311205626,
+        "p50": 178.72441560029984,
+        "p95": 520.7157914526761,
+        "p99": 536.0173507779837
+      },
+      "valid": true,
+      "validity_reasons": [],
+      "variant": "v2",
+      "workload": "starvation-stress"
+    }
+  ],
+  "schema_version": 1,
+  "total_runs": 15,
+  "ungrouped_holdout_run_ids": [],
+  "valid_runs": 15
+}

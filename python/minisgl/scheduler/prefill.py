@@ -174,7 +174,10 @@ class PrefillManager:
             )
 
         completed_uids: set[int] = set()
+        continuations_only = False
         for pending_req in ordered_pending:
+            if continuations_only and pending_req.chunked_req is None:
+                continue
             if req := adder.try_add_one(pending_req):
                 pending_req.chunked_req = None
                 if isinstance(req, ChunkedReq):
@@ -183,8 +186,11 @@ class PrefillManager:
                 else:
                     completed_uids.add(pending_req.uid)
                 reqs.append(req)
+            elif adder.token_budget <= 0 or pending_req.chunked_req is not None:
+                break
             else:
-                break  # We cannot add more requests
+                # Preserve new-admission order while letting allocated requests progress.
+                continuations_only = True
         if len(reqs) == 0:
             return None
         chunked_uids = {req.uid for req in chunked_list}

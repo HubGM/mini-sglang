@@ -41,6 +41,7 @@ from .policy import (
     dual_slo_config_hash,
 )
 from .prefill import ChunkedReq, PrefillManager
+from .profiling import StepProfiler, StepSpan
 from .table import TableManager
 
 if TYPE_CHECKING:
@@ -103,6 +104,7 @@ class ForwardInput:
     dispatch_time_ns: int = 0
     prefill_tokens: int = 0
     decode_tokens: int = 0
+    profile_span: StepSpan | None = None
 
 
 ForwardData: TypeAlias = "Tuple[ForwardInput, ForwardOutput]"
@@ -196,6 +198,7 @@ class Scheduler(SchedulerIOMixin):
         self.page_table = self.engine.page_table
         self.token_pool = self.table_manager.token_pool
         self.prefill_budget = config.max_extend_tokens
+        self._step_profiler = StepProfiler.from_env(rank=config.tp_info.rank)
 
     def _process_last_data(
         self, last_data: ForwardData | None, ongoing_data: ForwardData | None
@@ -203,7 +206,12 @@ class Scheduler(SchedulerIOMixin):
         if last_data is None:
             return
         batch, (_, next_tokens_cpu, copy_done) = last_data[0].batch, last_data[1]
-        copy_done.synchronize()
+        profiler = getattr(self, "_step_profiler", None)
+        if profiler is None:
+            copy_done.synchronize()
+        else:
+            with profiler.result_sync(getattr(last_data[0], "profile_span", None)):
+                copy_done.synchronize()
         elapsed_ms = (
             max(
                 0,
@@ -220,6 +228,9 @@ class Scheduler(SchedulerIOMixin):
             prefill_tokens=getattr(last_data[0], "prefill_tokens", 0),
             decode_tokens=getattr(last_data[0], "decode_tokens", 0),
         )
+        if profiler is not None:
+            profiler.observe()
+            last_data[0].profile_span = None
         reply = BatchTokenizerMsg(data=[])
         ongoing_reqs = ongoing_data[0].batch.reqs if ongoing_data else []
         ongoing_uids = {req.uid for req in ongoing_reqs}
@@ -246,14 +257,16 @@ class Scheduler(SchedulerIOMixin):
 
             next_token_id = next_tokens_cpu[i]
             req.append_host(next_token_id.unsqueeze(0))
+            host_len = len(req.host_ids)
             if lifecycle is not None:
                 lifecycle.mark_token()
                 lifecycle.add_generated_token()
             next_token = int(next_token_id.item())
-            finished = req.remain_len <= 0
+            # Device state may already include the next overlapped forward.
+            finished = host_len >= req.max_device_len
             if not req.sampling_params.ignore_eos:
                 finished |= next_token == self.eos_token_id
-            if req.device_len >= max_seq_len - 1:
+            if host_len >= max_seq_len - 1:
                 finished = True
                 logger.warning_rank0(f"Request {req.uid} reached {max_seq_len = }, dropped.")
             if not finished or lifecycle is None or lifecycle.claim_finish_callback():
@@ -348,6 +361,8 @@ class Scheduler(SchedulerIOMixin):
             self.abort_req(msg.uid, reason=msg.reason)
         elif isinstance(msg, ResetSchedulerMetricsBackendMsg):
             self.scheduling_metrics = self._new_scheduling_metrics()
+            if profiler := getattr(self, "_step_profiler", None):
+                profiler.on_metrics_reset()
         else:
             logger.error(f"Unknown message type: {type(msg)}")
             raise NotImplementedError
@@ -751,6 +766,16 @@ class Scheduler(SchedulerIOMixin):
         batch, load_indices = input.batch, input.load_indices
         batch.input_ids = self.token_pool.view(-1)[load_indices]
 
+    def _schedule_profiled_batch(self) -> ForwardInput | None:
+        profiler = getattr(self, "_step_profiler", None)
+        if profiler is None:
+            return self._schedule_next_batch()
+        with profiler.schedule() as timing:
+            forward_input = self._schedule_next_batch()
+        if forward_input is not None:
+            forward_input.profile_span = profiler.record_step(self.step_id, forward_input, timing)
+        return forward_input
+
     def _write_token_ids(self, input: ForwardInput, output: ForwardOutput) -> None:
         self.token_pool.view(-1)[input.write_indices] = output.next_tokens_gpu
 
@@ -771,7 +796,16 @@ class Scheduler(SchedulerIOMixin):
             elif batch.is_decode and lifecycle is not None:
                 lifecycle.mark_first_decode()
         try:
-            forward_output = self.engine.forward_batch(batch, sample_args)
+            profiler = getattr(self, "_step_profiler", None)
+            if profiler is None:
+                forward_output = self.engine.forward_batch(batch, sample_args)
+            else:
+                with profiler.forward(
+                    forward_input.profile_span,
+                    self.engine.stream,
+                    forward_input.dispatch_time_ns,
+                ):
+                    forward_output = self.engine.forward_batch(batch, sample_args)
         except Exception as exc:
             reason = getattr(exc, "stage", "engine_forward_exception")
             self.health_reporter.fatal(reason)
@@ -780,6 +814,8 @@ class Scheduler(SchedulerIOMixin):
         self._write_token_ids(forward_input, forward_output)
         self.decode_manager.add_reqs(forward_input.batch.reqs)
         for req in batch.reqs:
+            if not req.can_decode() or req.device_len >= self.engine.max_seq_len - 1:
+                self.decode_manager.remove_req(req)
             lifecycle = self.lifecycle_registry.get(req.uid)
             if lifecycle is None or not batch.is_prefill:
                 continue
@@ -791,6 +827,8 @@ class Scheduler(SchedulerIOMixin):
 
     def run_when_idle(self) -> None:
         """Called when the scheduler is idle to perform background tasks."""
+        if profiler := getattr(self, "_step_profiler", None):
+            profiler.idle()
         logger.info_rank0("Scheduler is idle, waiting for new reqs...")
         self._report_health()
         self.cache_manager.check_integrity()
@@ -811,7 +849,7 @@ class Scheduler(SchedulerIOMixin):
         for msg in self.receive_msg(blocking=blocking):
             self._process_one_msg(msg)
 
-        forward_input = self._schedule_next_batch()
+        forward_input = self._schedule_profiled_batch()
         ongoing_data = None
         if forward_input is not None:
             with self.engine_stream_ctx:  # run the batch in the engine's stream
@@ -827,7 +865,7 @@ class Scheduler(SchedulerIOMixin):
         for msg in self.receive_msg(blocking=blocking):
             self._process_one_msg(msg)
 
-        forward_input = self._schedule_next_batch()
+        forward_input = self._schedule_profiled_batch()
         ongoing_data = None
         if forward_input is not None:
             ongoing_data = (forward_input, self._forward(forward_input))
@@ -836,19 +874,31 @@ class Scheduler(SchedulerIOMixin):
 
     @torch.inference_mode()
     def run_forever(self) -> NoReturn:
-        if ENV.DISABLE_OVERLAP_SCHEDULING:
-            with self.engine_stream_ctx:
-                self.engine.stream.wait_stream(self.stream)
+        try:
+            if ENV.DISABLE_OVERLAP_SCHEDULING:
+                with self.engine_stream_ctx:
+                    self.engine.stream.wait_stream(self.stream)
+                    while True:
+                        self.normal_loop()
+            else:
+                assert torch.cuda.current_stream() == self.stream
+                data = None
                 while True:
-                    self.normal_loop()
-        else:
-            assert torch.cuda.current_stream() == self.stream
-            data = None
-            while True:
-                data = self.overlap_loop(data)
+                    data = self.overlap_loop(data)
+        except KeyboardInterrupt:
+            raise  # The launcher calls shutdown, including its existing device sync.
+        except BaseException:
+            # Fatal launcher exits do not call shutdown; preserve diagnostics here too.
+            if profiler := getattr(self, "_step_profiler", None):
+                profiler.close(reason="exception")
+            raise
 
     def shutdown(self) -> None:
-        torch.cuda.synchronize(self.device)
+        try:
+            torch.cuda.synchronize(self.device)
+        finally:
+            if profiler := getattr(self, "_step_profiler", None):
+                profiler.close()
         self.sync_all_ranks()
         metrics = self.scheduling_metrics.snapshot()
         logger.info_rank0("Scheduler policy metrics: %s", metrics)
